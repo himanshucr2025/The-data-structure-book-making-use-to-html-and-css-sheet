@@ -1,0 +1,210 @@
+<html>
+    <head><title>searching operation data structure</title></head>
+    <body>
+        <h1><u><center>SEARCH OPERATION </center></u></h1>
+        <H3><U>DEFINATION</U></H3>
+        <P>
+            Searching is the fundamental process of locating a specific element or item within a 
+            collection of data. This collection of data can take various forms, such as arrays, 
+            lists, trees, or other structured representations.
+
+unsupervised_learning.webp
+        </P>
+        <CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\searxh.webp"WIDTH="700"></IMG></CENTER>
+        <H3><U>TYPES OF SEARCHING</U></H3>
+        <UL>
+            <LI>LINEAR SEARCH</LI>
+            <LI> BINARY SEARCH</LI>
+        </UL>
+        <H3><U><CENTER>LINEAR SEARCH</CENTER></U></H3>
+        <P>
+            It is the simplest searching algorithm that checks each element sequentially
+             until the key is found or the collection is fully traversed. Works on both sorted and unso0
+             rted data. For more details refer here.
+
+For example: Consider the array arr[] = {10, 50, 30, 70, 80, 20, 90, 40} and key = 30
+        </P>
+      
+    <CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\Linear-search-algorithm-1.webp"WIDTH="700"></IMG></CENTER>
+    <H3><U>CODE FOR LINEAR SEARCH OPERATION</U></H3>
+        <P>
+#include <stdio.h>
+
+int search(int arr[], int n, int x) {<BR>
+    
+    // Iterate over the array in order to<BR>
+    // find the key x<BR>
+    for (int i = 0; i < n; i++)<BR>
+        if (arr[i] == x)<BR>
+            return i;<BR>
+    return -1;<BR>
+}<BR>
+
+// Driver code<BR>
+int main(void) {<BR>
+    int arr[] = { 2, 3, 4, 10, 40 };<BR>
+    int x = 10;<BR>
+    int n = sizeof(arr) / sizeof(arr[0]);<BR>
+
+    // Function call<BR>
+    int result = search(arr, n, x);<BR>
+    (result == -1)<BR>
+        ? printf("Element is not present in array")<BR>
+        : printf("Element is present at index %d", result);<BR>
+    return 0;<BR>
+}<BR>
+    OUTPUT IS ="Element is present at index 3"
+        </P>
+        <H3><U><CENTER>BINARY SEARCH</CENTER></U></H3>
+        <P>
+It works on sorted arrays by repeatedly dividing the search interval in half. If the target matches the middle element, 
+return it; otherwise, continue searching left or right. For more details refer here.
+
+For example: Consider the array  arr[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91}, and the key = 23.
+        </P>
+        <CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\Binary-Search-1.webp"WIDTH="700"></IMG></CENTER>
+<H3><CENTER><U>COD FOR BINARY SEARCH OPERATION</U></CENTER></H3>
+<P>
+    #include <stdio.h><BR>
+
+// A recursive binary search function. It returns<BR>
+// location of x in given array arr[low..high] is present,<BR>
+// otherwise -1<BR>
+int binarySearch(int arr[], int low, int high, int x) {<BR>
+    if (high >= low) {<BR>
+        int mid = low + (high - low) / 2;<BR>
+
+        // If the element is present at the middle<BR>
+        // itself<BR>
+        if (arr[mid] == x)<BR>
+            return mid;<BR>
+
+        // If element is smaller than mid, then<BR>
+        // it can only be present in left subarray<BR>
+        if (arr[mid] > x)<BR>
+            return binarySearch(arr, low, mid - 1, x);<BR>
+
+        // Else the element can only be present<BR>
+        // in right subarray<BR>
+        return binarySearch(arr, mid + 1, high, x);<BR>
+    }
+
+    // We reach here when element is not<BR>
+    // present in array<BR>
+    return -1;<BR>
+}
+
+int main()<BR>
+{
+    int arr[] = { 2, 3, 4, 10, 40 };<BR>
+    int n = sizeof(arr) / sizeof(arr[0]);<BR>
+    int x = 10;<BR>
+    int result = binarySearch(arr, 0, n - 1, x);<BR>
+    if (result == -1) printf("Element is not present in array");<BR>
+    else printf("Element is present at index %d", result);<BR>
+    return 0;<BR>
+}<BR>
+    OUTPUT IS "Element is present at index 3"
+</P>
+<H3><U>TERNARY SEARCH OPERATION</U></H3>
+<H3><U>DEFINATION</U></H3><
+<center></body>
+<P>
+    Ternary Search is a variant of binary search that splits the search interval into three parts instead of two.
+     Mostly used in searching unimodal functions. For more details refer here.
+
+For example: Consider the array  arr[] = {9,7,1,2,3,6,10}.
+</P>
+<CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\1.webp"></IMG></CENTER>
+
+<H3><U><CENTER>CODE OF TERANRY SEARCH</CENTER></U></H3>
+<P>
+    using System;<BR>
+
+class GfG {<BR>
+
+    public static int findMinIndex(int[] arr) {<BR>
+        int low = 0, high = arr.Length - 1;<BR>
+        int minIndex = -1;<BR>
+
+        while (low <= high) {<BR>
+
+            // divide the range into three parts<BR>
+            int mid1 = low + (high - low) / 3;<BR>
+            int mid2 = high - (high - low) / 3;<BR>
+
+            // if both arr[mid1] and arr[mid2] point to equal <BR>
+            // values narrow the search<BR>
+            if (arr[mid1] == arr[mid2]) {<BR>
+<BR>
+                // Move towards the center<BR>
+                low = mid1 + 1;<BR>
+                high = mid2 - 1;<BR>
+<BR>
+                // tentatively store mid1 as<BR>
+                // potential minimum<BR>
+                minIndex = mid1;<BR>
+            }<BR>
+
+            // if arr[mid1] < arr[mid2], the minimum lies in the<BR>
+            // left part (including mid1)<BR>
+            else if (arr[mid1] < arr[mid2]) {<BR>
+                high = mid2 - 1;<BR>
+
+                // update with better candidate<BR>
+                minIndex = mid1;<BR>
+            }<BR>
+
+            // is mid1 > mid2, the minimum lies in the<BR>
+            // right part (including mid2)<BR>
+            else {<BR>
+                low = mid1 + 1;<BR>
+
+                // update with better candidate<BR>
+                minIndex = mid2;<BR>
+            }<BR>
+        }<BR>
+
+        return minIndex;<BR>
+    }
+<BR>
+    public static void Main(string[] args) {<BR>
+        int[] arr = {9, 7, 1, 2, 3, 6, 10};<BR>
+        int idx = findMinIndex(arr);<BR>
+        Console.WriteLine(idx);<BR>
+    }<BR>
+}<BR>
+</P>
+<CENTER><H3><U>Jump Search – O(√n) Time and O(1) Space</U></H3></CENTER>
+<P>
+    Jump Search is another searching algorithm that can be used on sorted collections 
+    (arrays or lists). The idea is to reduce the number of comparisons by jumping ahead b
+    y fixed steps or skipping some elements in place of searching all elements. For more 
+    details refer here.
+</P>
+<CENTER><H3><U>Interpolation Search - O(n) Time and O(1) Space</U></H3></CENTER>
+<P>
+    Interpolation Search is an efficient searching algorithm for sorted collections of data,
+     such as arrays or lists. It is an improvement over Binary Search, particularly when the data is 
+     uniformly distributed. For more details refer here.
+
+</P>
+<CENTER><H3><U>Fibonacci Search - O(log n) Time and O(1) Space</U></H3></CENTER>
+<P>
+    Fibonacci Search is an efficient searching algorithm used for finding a 
+    target value in a sorted collection, such as an array or list. It is similar 
+    in principle to Binary Search but uses Fibonacci numbers to determine the positions to be compared
+    . For more details refer here.
+</P>
+<CENTER><U><H3>Exponential Search – O(log n) Time and O(1) Space</H3></U></CENTER>
+<P>
+    Exponential Search is a searching algorithm designed to find a target value in a sorted collection
+    , such as an array or list. It combines elements of Binary Search and Linear Search to efficiently locate 
+    the target, especially when its position
+     is near the beginning of the collection. For more details refer here.
+</P>
+<CENTER><H3><u>COMPERISON FOR SEARCH OPERATIONS</u></H3></CENTER>
+<CENTER><img src="C:\Users\himan\OneDrive\Documents\Desktop\project photots\DIFRENCE.png"WIDTH="700"></IMG></CENTER>
+<A href="Stack.html">NEXT CHAPTER-STACK</a>
+    </body>
+</html>

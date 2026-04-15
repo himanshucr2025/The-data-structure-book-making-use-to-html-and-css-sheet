@@ -1,0 +1,194 @@
+<html>
+    <head>
+        <title>QUEUE IN DATA STRUTURE</title>
+    </head>
+    <BODY>
+    <H1><CENTER><U>QUEUE IN DATA STRUECUTURE</U></CENTER></H1>
+    <H3><U>DEFINATION OF QUEUE</U></H3>
+    <p>
+        A queue is a linear data structure that follows the First In First Ou
+        t (FIFO) order of insertion and deletion. It means that the element that is inserted first will be the first
+         one to be removed and the element that is inserted last will be removed at last.
+    </p>
+    <UL>
+        <LI>Elements are inserted at the rear (enqueue) and removed from the front (dequeue).</LI>
+        <LI>Common operations are enqueue, dequeue, peek/front, isEmpty, and isFull.</LI>
+        <LI>Queues can be implemented using arrays or linked lists in C.</LI>
+        <LI>Used in real-life scenarios like printer queues, CPU task scheduling, and data buffers.</LI>
+        
+    </UL>
+    <CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\queue-in-c.png"WIDTH=700></CENTER>
+        <H3><CNETER><U>basic code of queue in data structute </U></CNETER></H3>
+        <P>
+            // C Program to demonstrate how to Implement a queue<br>
+#include <stdbool.h><br>
+#include <stdio.h><br>
+#define MAX_SIZE 100<br>
+
+// Defining the Queue structure<br>
+typedef struct<br>
+{
+    int items[MAX_SIZE];<br>
+    int front;<br>
+    int rear;<br>
+} Queue;<br>
+
+// Function to initialize the queue<br>
+void initializeQueue(Queue *q)<br>
+{<br>
+    q->front = -1;<br>
+    q->rear = 0;<br>
+}
+<br>
+// Function to check if the queue is empty<br>
+bool isEmpty(Queue *q)<br>
+{
+    return (q->front == q->rear - 1);<br>
+}<br>
+
+// Function to check if the queue is full<br>
+bool isFull(Queue *q)<br>
+{
+    return (q->rear == MAX_SIZE);<br>
+}
+<br>
+// Function to add an element to the queue (Enqueue<br>
+// operation)<br>
+void enqueue(Queue *q, int value)<br>
+{
+    if (isFull(q))<br>
+    {
+        printf("Queue is full\n");<br>
+        return;
+    }<br>
+    q->items[q->rear] = value;<br>
+    q->rear++;<br>
+}
+
+// Function to remove an element from the queue (Dequeue<br>
+// operation)<br>
+void dequeue(Queue *q)<br>
+{
+    if (isEmpty(q))<br>
+    {
+        printf("Queue is empty\n");<br>
+        return;<br>
+    }<br>
+    q->front++;
+}<br><br>
+
+// Function to get the element at the front of the queue<br>
+// (Peek operation)<br>
+int peek(Queue *q)<br>
+{
+    if (isEmpty(q))<br>
+    {
+        printf("Queue is empty\n");<br>
+        return -1; // return some default value or handle<br>
+                   // error differently<br>
+    }
+    return q->items[q->front + 1];<br>
+}
+
+// Function to print the current queue<br>
+void printQueue(Queue *q)<br>
+{
+    if (isEmpty(q))<br>
+    {
+        printf("Queue is empty\n");<br>
+        return;<br>
+    }
+
+    printf("Current Queue: ");<br>
+    for (int i = q->front + 1; i < q->rear; i++)<br>
+    {
+        printf("%d ", q->items[i]);<br>
+    }
+    printf("\n");<br>
+}
+
+int main()<br>
+{<br>
+    Queue q;<br>
+    initializeQueue(&q);<br>
+<br>
+    // Enqueue elements<br>
+    enqueue(&q, 10);<br>
+    printQueue(&q);<br>
+
+    enqueue(&q, 20);<br>
+    printQueue(&q);<br>
+<br>
+    enqueue(&q, 30);<br>
+    printQueue(&q);<br>
+
+    // Peek front element<br>
+    printf("Front element: %d\n", peek(&q));<br>
+
+    // Dequeue an element<br>
+    dequeue(&q);<br>
+    printQueue(&q);<br>
+
+    // Peek front element after dequeue<br>
+    printf("Front element after dequeue: %d\n", peek(&q));<br>
+<br>
+    return 0;<br>
+}<br>
+        </P>
+        <h3><u><center>OUTPUT OF THE CODE</center></u></h3>
+        <P>
+            Current Queue: 10 <br>
+Current Queue: 10 20 <br>
+Current Queue: 10 20 30 <br>
+Front element: 10<br>
+Current Queue: 20 30 <br>
+Front element after dequeue: 20<br>
+        </P>
+        <CENTER><U><H3>Problem with Above Implementation</H3></U></CENTER>
+        <P>
+
+            The queue above works fine only for single usage. For example,
+            lets fill the queue completely and then dequeue all the elements. 
+            Then, the front = rear - 1, which is the condition for the full queue
+             even though the queue is empty. To resolve this, we implement the circul
+             ar increment (or modular increment) for the
+             index pointers. This kind of queue is called Circular Queue.
+        </P>
+        <H3><CENTER><U>types of queue</U></CENTER></H3>
+       <center> <img src="C:\Users\himan\OneDrive\Documents\Desktop\project photots\Types-of-Queue.webp"width="700"></centeR>
+        <h3><u>1. Simple Queue</u></h3>
+        <p>
+            A simple queue follows the FIFO (First In, First Out) principle.
+        </p>
+        <ul>
+            <li>Insertion is allowed only at the rear (back).</li>
+            <li>Deletion is allowed only from the front.</li>
+            <li>Can be implemented using a linked list or a circular array.</li>
+        </ul>
+        <p>
+            When an array is used, we often prefer a circular queue, which is mainly an efficient array implementation of a 
+            simple queue. It efficiently utilizes memory by reusing the empty spaces left after deletion, avoiding wastage that occurs in
+             a normal linear array implementation..
+        </p>
+        <h3><u>2. Double-Ended Queue (Deque)</u></h3>
+        <p>
+            In a deque, insertion and deletion can be performed from both ends.
+        </p>
+        <h3><u>3. Priority Queue</u></h3>
+        <p>
+            A queue where each element is assigned a priority, and deletion always happens based on priority (not just position).
+        </p>
+        <h3><u>queue operations</u></h3>
+        <ol>
+            <li>Enqueue: Adds an element to the end (rear) of the queue. If the queue is full, an overflow error occurs.</li>
+            <lI>Dequeue: Removes the element from the front of the queue. If the queue is empty, an underflow error occurs.</lI>
+            <li>Peek/Front: Returns the element at the front without removing it.</li>
+            <li>Size: Returns the number of elements in the queue.</li>
+            <lI>sEmpty: Returns true if the queue is empty, otherwise false.</lI>
+            <li>isFull: Returns true if the queue is full, otherwise false.</li>
+        </ol>
+        <center><h3><u> advantages and application of queue</u></h3></center>
+        <center><img src= "C:\Users\himan\OneDrive\Documents\Desktop\project photots\Applications-of-Queue.webp" width="700"></center>
+         <center><img src= "C:\Users\himan\OneDrive\Documents\Desktop\project photots\Advantages-of-Queue.webp" width="700"></center>
+</BODY>
+</html>

@@ -1,0 +1,142 @@
+<html>
+    <head>
+        <title>LINKLIST IN DATA STRUCTURE</title>
+    </head>
+    <BODY>
+        <H1><CENTER><U>LINK LIST IN DATA STRUCTURE </U></CENTER></H1>
+        <H3><U>DEFINATION OF LINK LIT</U></H3>
+        <p>
+            A linked list is a linear data structure made of nodes connected using pointers. Each node has: Data: The value 
+            stored in the node. Pointer: A reference to the next node.
+        </p>
+        <ul>
+            <li>Nodes are not stored in contiguous memory like arrays; they can be anywhere in memory.</li>
+            <li>To access a node, we start from the head and traverse sequentially through the list</li>
+        </ul>
+        <h3><u><center>CODE FOR LINKLIST USING C LANGUAGE</center></u></h3>
+        <P>
+            #include <stdio.h>
+#include <stdlib.h><BR>
+
+// Define the node structure<BR>
+struct Node<BR>
+{
+    int data;<BR>
+    struct Node *next;<BR>
+};<BR>
+<BR>
+int main()<BR>
+{
+    // Create nodes<BR>
+    struct Node *head = NULL;<BR>
+    struct Node *second = NULL;<BR>
+    struct Node *third = NULL;<BR>
+
+    // Allocate memory<BR>
+    head = (struct Node *)malloc(sizeof(struct Node));<BR>
+    second = (struct Node *)malloc(sizeof(struct Node));<BR>
+    third = (struct Node *)malloc(sizeof(struct Node));<BR>
+
+    // Check allocation<BR>
+    if (!head || !second || !third) {<BR>
+        printf("Memory allocation failed\n");<BR>
+        return 1;<BR>
+    }
+
+    // Assign data and link nodes
+    head->data = 10;<BR>
+    head->next = second;<BR><BR>
+
+    second->data = 20;<BR>
+    second->next = third;<BR>
+
+    third->data = 30;<BR>
+    third->next = NULL;<BR>
+
+    // Print linked list<BR>
+    struct Node *temp = head;<BR>
+    while (temp != NULL)<BR>
+    {<BR>
+        printf("%d -> ", temp->data);<BR>
+        temp = temp->next;<BR>
+    }
+    printf("NULL\n");<BR>
+
+    // Free allocated memory<BR>
+    temp = head;<BR>
+    while (temp != NULL)<BR>
+    {<BR>
+        struct Node *next = temp->next;<BR>
+        free(temp);<BR>
+        temp = next;<BR>
+    }<BR>
+
+    return 0;<BR>
+}<BR>
+    <H3><CENTER>OUTPUT IS 10 -> 20 -> 30 -> NULL</CENTER></H3>
+        </P>
+        <H3><CENTER><U>Types of Linked List in C</U></CENTER></H3>
+        <P>
+            Linked list can be classified on the basis of the type of structure they form as a whole and the direction of access. Based on this classification, there are five types of linked lists:
+
+
+        </P>
+        <H3><U>SINGAL LINKLIST</U></H3>
+        <UL>
+            <LI>A linked list or singly linked list is a linear data structure that is made up of a group of nodes in which each node has two parts: the data, and the pointer to the next node.</LI>
+            <LI>The last node's (also known as tail) pointers point to NULL to indicate the end of the linked list.</LI>
+        </UL>
+       <CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\singly-linked-list-in-c.webp"WIDTH="700"></CENTER>
+        <H3><U>DAUBLY LINKLIST</U></H3>
+        <UL>
+            <LI>A doubly linked list is a bit more complex than singly linked list. In it, each node contains three parts: the data, a pointer to the next node, and one extra pointer which points to the previous node.</LI>
+            <LI>This allows for traversal in both directions, making it more versatile than a singly linked list.
+</LI>
+        </UL>
+       <center> <IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\doubly-linked-list-in-c.webp"WIDTH="700" ></center>
+            <h3><u>Circular Linked List</u></h3>
+            <p>A circular linked list is a variation of a singly linked list where the last node points back to the first node, forming a circle. This means there
+                 is no NULL at the end, and the list can be traversed in a circular manner.</p>
+                 <center><img src="C:\Users\himan\OneDrive\Documents\Desktop\project photots\Circular-linked-list-in-c.webp"width="700"></center>
+                <h3><u>memory management in linklist data structure </u></h3> 
+                <p>
+                    Memory management is the process of efficiently allocating, using, and freeing memory in a program so that the system runs smoothly without wasting resources or causing errors.
+
+
+                </p>
+                <h3><u>Dynamic Memory Allocation using malloc().</u></h3>
+                <ul>
+                    <li>In C, linked list nodes are not created automatically like array elements; their memory must be allocated manually.</li>
+                    <li>malloc() is used to request memory from the heap at runtime. For example :</li>
+                    <mark>struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));</mark>
+                </ul>
+                <h3><u>Dynamic Memory Allocation using calloc().</u></h3>
+                <ul>
+                    <li>A function in C used to allocate memory dynamically for nodes at runtime. Unlike malloc(), it initializes all allocated memory to zero.</li>
+                    <li>It ensures that pointer fields like next are automatically NULL, reducing errors, useful when creating multiple nodes at once. For example:</li>
+                   
+                </ul>
+                 <mark>struct Node* newNode = (struct Node*)calloc(1, sizeof(struct Node));</mark>
+                 <h3><u>Freeing Memory with free().</u></h3>
+                 <ul>
+                    <li>When a node is deleted from the linked list, the memory allocated to it must be released using free().</li>
+                    <li>For example :</li>
+                
+                 </ul>
+                 <mark>free(nodeToDelete);<br>
+                 nodeToDelete = NULL; <br>
+                </mark>
+                <h3><u>Applications of Linked Lists</u></h3>
+                <ul>
+                    <li>Dynamic memory allocation efficiently manages and allocates dynamic memory in systems and applications.
+</li>
+                    <li>Implementing other data structures such as stacks, queues, etc.
+</li>
+                    <li>Represents and manipulates polynomials, with each node storing terms.
+</li>
+                    <li>Used in file system management dynamically in operating systems.
+</li>
+                </ul>
+                <CENTER><A href="memory_allocation.html">NEXT CHAPTER IS MEMORY ALLOACTION</A></CENTER>
+    </BODY>
+</html>

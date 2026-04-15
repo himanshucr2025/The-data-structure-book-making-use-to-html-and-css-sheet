@@ -1,0 +1,70 @@
+<html>
+    <head>
+        <title>STACK IN DATA STRUCTURE</title>
+    </head>
+    <BODY>
+        <H1><CENTER><U>STACK IN DATA STRUCTURE</U></CENTER></H1>
+        <H3><U>DEFINATION OF STACK </U></H3>
+        <P>
+            A Stack is a linear data structure that follows a particular order in which the operations are performed.
+             The order may be LIFO(Last In First Out) or FILO(First In Last Out). LIFO implies that the element that
+              is inserted last, comes out first and FILO implies that the element that is inserted first, comes out
+               last.
+
+It behaves like a stack of plates, where the last plate added is the first one to be removed. Think of it this way:
+
+Pushing an element onto the stack is like adding a new plate on top.<BR>
+
+Popping an element removes the top plate from the stack.<BR>
+        </P>
+        <CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\push232.webp"WIDTH="700"></CENTER>
+            <H3><U><CENTER>Real-world examples of LIFO:</CENTER></U></H3>
+            <P>
+                <OL>
+                    <LI>Stack of plates – The last plate placed on top is the first one you pick up.</LI><BR>
+                    <LI>Stack of books – Books are added and removed from the top, so the last book placed is the first one taken.</LI><BR>
+                </OL>    
+            </P>
+            <H3><CENTER><U>Basic Terminologies of Stack</U></CENTER></H3>
+            <P>
+                <OL>
+                    <LI>Top: The position of the most recently inserted element. Insertions (push) 
+                        and deletions (pop) are always performed at the top.</LI><BR>
+                    <LI>Size: Refers to the current number of elements present in the stack.</LI><BR>
+                </OL>
+            </P>
+        <H3><CENTER><U>Types of Stack:</U></CENTER></H3>
+        <OL>
+            <LI>A fixed size stack has a predefined capacity.</LI><BR>
+            <LI>Once it becomes full, no more elements can be added (this causes overflow).</LI><BR>
+            <LI>If the stack is empty and we try to remove an element, it causes underflow.
+Typically implemented using a static array.</LI><BR>
+            <LI>Typically implemented using a static array.</LI><BR>
+        </OL>
+        <CENTER><U><H3>Dynamic Size Stack</H3></U></CENTER>
+        <OL>
+        <LI>A dynamic size stack can grow and shrink automatically as needed.</LI><BR>
+        <LI>If the stack is full, its capacity expands to allow more elements.</LI><BR>
+        <LI>As elements are removed, memory usage can shrink as well.</LI><BR>
+        <LI>Can be implemented using:</LI><BR>
+        </OL><P>
+        <U>-> Linked List → grows/shrinks naturally.<BR>
+-> Dynamic Array (like vector in C++ or ArrayList in Java) → resizes automatically.</U><BR>
+</P>
+<P>
+    Example: Stack implementation using linked list or resizable array.<BR>
+
+Note: We generally use dynamic stacks in practice, as they can grow or shrink as needed without overflow issues.
+</P>
+<CENTER><H3><U>Common Operations on Stack:</U></H3></CENTER>
+    <ul>
+        <LI>push() to insert an element into the stack.</LI><BR>
+        <LI>pop() to remove an element from the stack.</LI><BR>
+        <LI>top() Returns the top element of the stack.</LI><BR>
+        <LI>isEmpty() returns true if stack is empty else false.</LI><BR>
+        <LI>size() returns the size of the stack.</LI><BR>
+    </UL>
+    <CENTER><a href="stack_application.html">NEXT CHAPTER STACK APPLICATION</a>
+</CENTER>
+    </BODY>
+</html>

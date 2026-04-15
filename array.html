@@ -1,0 +1,148 @@
+<html>
+<head><title>array</title>
+<center><U><h1><B>ARRAY</B></U></h1></center>
+<h4><U>INTRODUCTION OF ARRAY</U></H4>
+<P>
+<MARK>An array is a fundamental and linear data structure that stores items at contiguous locations.</MARK> Note that in case of C/C++ and Java-Primitive-Arrays, actual elements are stored at contiguous locations. And in case of Python, JS, Java-Non-Primitive, references are stored at contiguous locations. It offers mainly the following advantages over other data structures.
+</P>
+<OL>
+<LI>Random Access : i-th item can be accessed in O(1) Time as we have the base address and every item or reference is of same size.</LI>
+<LI>Cache Friendliness : Since items / references are stored at contiguous locations, we get the advantage of locality of reference.</LI>
+</OL>
+<P>
+Arrays are used to build other data structures like Stack Queue, Deque, Graph, Hash Table, etc. An array is not useful in places where we have operations like insert in the middle, delete from middle and search in a unsorted data.
+</P>
+<H4><CENTER><U>ARRAY OF DATA STRUCTURE DIAGRAM</U></H4></CENTER>
+<CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project photots\Array-Data-Structure-1024x576.webp"width="700"></IMG></CENTER>
+<P>Data structure arrays are essential because they form the basis for many other data structures, such as stacks, queues, and array-based lists. 
+
+They also serve as the underlying mechanism for implementing algorithms that solve a variety of problems, from sorting and searching data to handling matrices in computational applications</P>
+<H4><U>EXMPLE OF ARRAY</U></H4>
+<P>
+Let’s understand the meaning of data structure array with a real-life example:
+Consider an everyday task like organizing your music playlist. Each song in the playlist can be thought of as an element in an array, where the position of the song (its index) helps you quickly locate and play it without the need to search through the entire list. 
+Now, let’s understand arrays with examples in different programming languages, considering an array of integers representing the ages of students in a classroom:
+</P>
+<H4><U><CENTER>CODE FOR C LANGUAGE DATA STRUCTURE</CENTER></H4></U>
+<H4><U>SYNTEX</U></H4>
+<H4>
+#include<BR>
+int main() {<BR>
+    int ages[] = {14, 16, 15, 14, 16}; // Declaration and initialization<BR>
+    printf("Third age: %d\n", ages[2]); // Accessing the third element<BR>
+    return 0;<BR>
+}</H4>
+<H4><U>CHARATERISICS OF ARRAY IN DATA STRUCTURE
+</U></H4>
+<OL>
+<LI>Fixed Size: Once an array is declared, its size cannot be changed. You need to know the number of elements you will store in the array beforehand.
+
+</LI><BR>
+<LI>Homogeneous Elements: All elements in an array must be of the same data type, such as all integers, all floats, or all characters.</LI><BR>
+<LI>Indexed by Integers: Each element in an array is assigned a unique integer called an index, which identifies its position within the array. Indexing usually starts at 0.</LI><BR>
+<LI>Efficient Access: Because of the way arrays are stored in memory (contiguously), accessing any element by its index is very efficient. This direct access using the index is often referred to as "random access."
+</LI><BR>
+</OL>
+<H4><u>BASIC ARRAY OF DATA STRUTURE</U></H4>
+<OL>
+<LI>Static Array:A static array has a fixed size, which means the number of elements it can hold is defined when the array is declared and cannot be changed during runtime. 
+The memory for a static array is allocated at compile time, and the allocated memory is a contiguous block that remains allocated for the entire lifetime of the array.</LI>
+<h4><U>EXAMPLE</U></h4>
+<H4>int numbers[5]; // Declares a static array of integers with 5 elements
+</H4><P>
+In this example, an integer array called numbers is created with space for 5 elements. You must know in advance how many elements the array will hold, and this number cannot change later.</P>
+<LI>Dynamic Arrays:Dynamic arrays can change size during runtime, allowing more flexibility than static arrays. 
+
+They are particularly useful when the number of elements is not known in advance. Dynamic arrays are implemented using pointers, and memory for them is allocated at runtime from the heap, which allows them to expand or contract as needed.</li>
+<h4><U>EXAMPLE</U></H4>
+<h4>int* numbers = malloc(5 * sizeof(int)); // Allocates memory for 5 integers dynamically
+</h4>
+<P>Here, numbers is a pointer to an integer array. Initially, it points to a memory block sufficient for 5 integers. If more space is needed, the array can be resized using realloc(), and if less space is needed, it can be reduced in size or deallocated using free().</P><br>
+<LI>Memory Allocation Of Arrays:Memory allocation for arrays depends on whether they are static or dynamic</li><br>
+<li>Static Arrays: Memory is allocated on the stack. The allocation is done at compile time, and the size is fixed.<br>
+<li>Dynamic Arrays:: Memory is allocated on the heap. The allocation is done at runtime, and the size can be adjusted using memory management functions like malloc, realloc, and free in languages like C and C++.</li><br>
+</OL>
+<h4><U>USES OF ARRAY IN DATA STRUCTURE</U></H4>
+<P>Arrays in data structures are used across various domains for efficient data management and manipulation:</P>
+<OL>
+<LI>Data Storage: Arrays provide a compact way of storing elements of the same type. They are commonly used for storing data like user records, inventory details, and other sequential data.</LI><BR>
+<LI>Implementation of Matrices: In mathematical and scientific computations, two-dimensional arrays are used to represent matrices which are crucial in operations such as transformations in graphics, solving systems of linear equations, and statistical analyses.</LI><BR>
+<LI>Handling Buffer Data: Arrays are used in programming to manage buffer storages, which are essential for the temporary storage of data during the transfer between two places in a system, such as reading files or handling I/O streams.
+</LI><BR>
+<LI>Lookup Tables and Reverse Lookups: Arrays can be used to create fast access lookup tables, allowing for efficient data retrieval. They are especially useful in applications where frequent retrieval of information based on a key is required.</LI><BR>
+<LI>Implementation of Other Data Structures: Arrays serve as the underlying data structure for more complex structures like heaps, stacks, queues, and graphs, used in more complicated algorithms.
+
+</LI><BR>
+<LI>Sorting and Searching Algorithms: Arrays in DSA are used to implement various sorting algorithms, such as quicksort, mergesort, and heapsort, due to their ease of element manipulation and access.
+
+</LI><BR>
+<LI>Memory Management: In lower-level programming, arrays play a crucial role in memory management schemes, helping manage resources effectively in a compact format.
+
+</LI><BR>
+<LI>Image Representation: In computer graphics, images are stored as arrays of pixels where each pixel represents a color. Manipulations and effects applied to images are often performed via operations on these arrays.
+
+</LI><BR>
+<LI>Handling Static Datasets: Arrays are ideal for applications where the data size is known and does not change over time, allowing for efficient access and manipulation.
+
+</LI><BR>
+<LI>Game Development: Arrays are used extensively in game development for storing game states, grid layouts for board games, sprite information in animations, and much more.</LI><BR>
+</OL>
+<h4><U>TYPES OF ARRAY IN DATA STRUCTURE</u></H4>
+<P>
+Below are the different types of arrays in data structures:
+</P>
+<H4><U>ONE-DIMENSIONAL ARRAY (1D ARRAYS)</U></H4>
+<P>
+These are the simplest form of arrays, consisting of a single line of elements. Each element in a 1D array is accessed by a single index representing its position within the array.
+<H4><U><CENTER>DIAGRAM OF ARRAY</H4></U></CENTER>
+<center><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project  of data structutre\one-dimensional-arrays.webp"width="600"></IMG></center>
+</P>
+<p>
+Use: One-dimensional arrays are commonly used to store lists of items, such as scores or sensor readings, where each item can be accessed by a single index. 
+</p>
+<h4><U><CENTER>REAL LIFE EXAMPLE</CENTER></h4></u><P>
+A small shop could use a 1D array to keep track of the quantity of each product in stock. Each index in the array represents a different product, and the value at that index represents the current stock level.
+</P>
+<H4><U>EXAMPLE FOR ONE DIMENSIONAL ARRAY(1D ARRAY)</U></H4>
+<P>
+temperatures = [68, 70, 72, 66, 64, 68, 71]  # temperatures for seven days<BR>
+print(temperatures[2])  # Access the temperature of the third day<BR>
+This prints 72, which is the temperature on the third day.<BR>
+</P>
+<H4><U> TWO DIMENSIONAL ARRAY(2D ARRAY)</U></H4>
+<P>
+A two-dimensional array in data structure, often thought of as a matrix, consists of rows and columns. It is used to represent data in a grid format and is accessed by two indice
+</P>
+<CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project  of data structutre\two-dimensional-array-in-data-structure.webp"WIDTH=700"</CENTER>></IMG>
+<P>
+Use: They are extensively used in applications that simulate a real-world environment onto a grid or need a matrix setup, such as digital spreadsheets, board games, and scientific data that are laid out in rows and columns.
+</P>
+</CENTER>J
+<H4><U>EXAMPLE</U></H4>
+<P>
+Representing a chess board where each cell can hold information about whether it is occupied.
+</P>
+<P><MARK>
+chess_board = [[0, 1, 0, 1, 0, 1, 0, 1],   # 0 for empty, 1 for occupied<BR>
+               [1, 0, 1, 0, 1, 0, 1, 0],<BR>
+               [0, 1, 0, 1, 0, 1, 0, 1],<BR>
+               ... # and so on for each row<BR>
+              ]<BR>
+print(chess_board[0][1])  # Accesses the second cell in the first row<BR>
+This returns 1, indicating the cell is occupied.<BR>
+</MARK>
+</P>
+<h4><U><CENTER>REAL LIFE EXAMPLE</CENTER></h4></u><P>
+<P>
+A theater's seating arrangement can be managed using a 2D array. Each row of the array could represent a different row of seats, and each column a seat in that row, with the values indicating whether a seat is empty or booked.
+</P>
+<H4><U>MULTI DIMENSIONAL ARRAY</H4></U>
+<P>
+These are the arrays with more than two dimensions. The multi-dimensional arrays in data structures can be used in scenarios requiring complex data representation. 
+</P>
+<CENTER><IMG SRC="C:\Users\himan\OneDrive\Documents\Desktop\project  of data structutre\multi-dimensional-arrays-in-data-structures.webp"WIDTH="700"></IMG></CENTER>
+<CENTER><a href="primitive.html">NEXT CHAPTER PRIMITIVE </A></CENTER>
+
+<body>
+</body>
+</html>
